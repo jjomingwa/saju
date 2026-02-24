@@ -1,14 +1,116 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>운명의 사주 - Destiny Saju</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load Lunar library for Saju calculations -->
+    <script src="https://cdn.jsdelivr.net/npm/lunar-javascript/lunar.js"></script>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="container">
+        <header>
+            <h1>운명의 사주</h1>
+            <p>당신의 운명을 밝혀보세요.</p>
+        </header>
+
+        <section id="input-section" class="card">
+            <form id="saju-form">
+                <div class="form-group">
+                    <label for="name">이름 (Name)</label>
+                    <input type="text" id="name" placeholder="홍길동" required>
+                </div>
+
+                <div class="form-group">
+                    <label>성별 (Gender)</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="gender" value="male" checked> 남 (Male)
+                        </label>
+                        <label>
+                            <input type="radio" name="gender" value="female"> 여 (Female)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>음력/양력 (Lunar/Solar)</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="calendarType" value="solar" checked> 양력 (Solar)
+                        </label>
+                        <label>
+                            <input type="radio" name="calendarType" value="lunar"> 음력 (Lunar)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group date-time-group">
+                    <div class="field">
+                        <label for="birthDate">생년월일 (Date of Birth)</label>
+                        <input type="date" id="birthDate" required>
+                    </div>
+                    <div class="field">
+                        <label for="birthTime">태어난 시 (Time of Birth)</label>
+                        <input type="time" id="birthTime" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">내 사주 보기 (Reveal Destiny)</button>
+            </form>
+        </section>
+
+        <section id="result-section" class="card hidden">
+            <div class="result-header">
+                <h2 id="result-name"></h2>
+                <p id="result-summary"></p>
+            </div>
+            
+            <div class="pillars-container">
+                <div class="pillar" id="year-pillar">
+                    <span class="pillar-label">년주 (Year)</span>
+                    <div class="gan-ji">
+                        <span class="gan"></span>
+                        <span class="ji"></span>
+                    </div>
+                </div>
+                <div class="pillar" id="month-pillar">
+                    <span class="pillar-label">월주 (Month)</span>
+                    <div class="gan-ji">
+                        <span class="gan"></span>
+                        <span class="ji"></span>
+                    </div>
+                </div>
+                <div class="pillar" id="day-pillar">
+                    <span class="pillar-label">일주 (Day)</span>
+                    <div class="gan-ji">
+                        <span class="gan"></span>
+                        <span class="ji"></span>
+                    </div>
+                </div>
+                <div class="pillar" id="hour-pillar">
+                    <span class="pillar-label">시주 (Hour)</span>
+                    <div class="gan-ji">
+                        <span class="gan"></span>
+                        <span class="ji"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interpretation">
+                <h3>오행 분석 (Five Elements Analysis)</h3>
+                <div id="elements-chart"></div>
+                <p id="elements-desc"></p>
+
+                <h3>운세 풀이 (Reading)</h3>
+                <div id="fortune-text"></div>
+            </div>
+
+            <button id="reset-btn" class="btn-secondary">다시 입력하기 (Start Over)</button>
+        </section>
+    </div>
+
+    <script src="main.js"></script>
 </body>
 </html>
